@@ -95,7 +95,22 @@ Run [Aider](https://aider.chat/) in Docker against your local `llama-swap` endpo
 
 # Override the model or pass additional Aider flags/files
 ./aider.sh --model openai/reasoning src/app.py
+
+# Use the full image (includes Browser GUI, voice input, and Playwright for web scraping)
+./aider.sh --full
+
+# Launch Aider's Browser GUI (exposes port 8501 on localhost)
+./aider.sh --full --browser
 ```
+
+#### Image Variants
+
+| Image | Description |
+| :--- | :--- |
+| `paulgauthier/aider` *(default)* | Lightweight core CLI image |
+| `paulgauthier/aider-full` | Includes optional extras such as Browser GUI (`--browser`), voice input, and Playwright for web scraping |
+
+You can switch to `paulgauthier/aider-full` permanently by setting `AIDER_IMAGE=paulgauthier/aider-full` in `.env`, or per run via `./aider.sh --full`.
 
 To launch Aider from **any** project directory on your machine, symlink `aider.sh` into your `PATH`:
 
@@ -105,7 +120,7 @@ cd /path/to/your-project
 local-aider
 ```
 
-Or run the standalone Docker command directly in any repository:
+Or run the standalone Docker command directly in any repository (replace `paulgauthier/aider` with `paulgauthier/aider-full` for the full variant, and add `-p 8501:8501` when using `--browser`):
 
 ```bash
 docker run -it --rm \
@@ -126,4 +141,4 @@ docker run -it --rm \
 | `./start.sh --sync` | Merge configs and hot-reload `llama-swap` |
 | `./start.sh --logs` | Tail live `llama-swap` and `llama-server` logs |
 | `./start.sh --down` | Stop and remove the container |
-| `./aider.sh [args...]` | Launch Aider in Docker mounted to the current directory (also via `./start.sh aider`) |
+| `./aider.sh [--full] [args...]` | Launch Aider in Docker mounted to the current directory (use `--full` for `aider-full`; also via `./start.sh aider`) |
