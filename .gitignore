@@ -1,0 +1,4 @@
+.env
+generated/
+models/*
+!models/.gitkeep

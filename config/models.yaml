@@ -1,0 +1,38 @@
+models:
+  # Primary coding agent model (sweet spot for 16 GB VRAM + 32K context)
+  qwen2.5-coder-14b:
+    aliases:
+      - "coder"
+    ttl: 600
+    cmd: >
+      ${llama-16gb-coder}
+      -hf bartowski/Qwen2.5-Coder-14B-Instruct-GGUF:Q4_K_M
+      -c 32768
+
+  # Fast MoE reasoning & tool-calling model for 16 GB VRAM
+  gpt-oss-20b:
+    aliases:
+      - "reasoning"
+    ttl: 600
+    cmd: >
+      ${llama-16gb-coder}
+      -hf ggml-org/gpt-oss-20b-GGUF:Q4_K_M
+      -c 32768
+
+  # Lightweight Fill-in-the-Middle (FIM) model for IDE autocomplete (Continue.dev)
+  qwen2.5-coder-1.5b-fim:
+    aliases:
+      - "autocomplete"
+    ttl: 300
+    cmd: >
+      ${llama-16gb-fim}
+      -hf bartowski/Qwen2.5-Coder-1.5B-GGUF:Q8_0
+      -c 8192
+
+  # Example: local GGUF file placed manually in ./models/
+  # devstral-small-24b:
+  #   ttl: 600
+  #   cmd: >
+  #     ${llama-16gb-coder}
+  #     -m /models/Devstral-Small-2-24B-Q4_K_M.gguf
+  #     -c 16384

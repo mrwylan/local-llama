@@ -1,0 +1,15 @@
+peers:
+  openrouter:
+    proxy: https://openrouter.ai/api
+    apiKey: ${env.OPENROUTER_API_KEY}
+    models:
+      - anthropic/claude-sonnet-4
+      - google/gemini-2.5-pro
+      - deepseek/deepseek-chat-v3-0324
+      - qwen/qwen3-coder
+
+  # Example: route to another llama-swap / vLLM host on your LAN
+  # workstation-lan:
+  #   proxy: http://192.168.1.50:8080
+  #   models:
+  #     - qwen3-coder-30b-a3b

@@ -1,0 +1,27 @@
+# Global llama-swap settings
+healthCheckTimeout: 180
+logLevel: info
+includeAliasesInList: true
+
+# Reusable command snippets for config/models.yaml (tuned for 16 GB VRAM)
+macros:
+  llama-16gb-coder: >
+    llama-server
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 99
+    -fa on
+    --cache-type-k q8_0
+    --cache-type-v q8_0
+    --jinja
+    --batch-size 2048
+    --ubatch-size 512
+
+  llama-16gb-fim: >
+    llama-server
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 99
+    -fa on
+    --cache-type-k q8_0
+    --cache-type-v q8_0

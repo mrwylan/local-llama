@@ -1,0 +1,28 @@
+services:
+  llama-swap:
+    image: ${LLAMA_SWAP_IMAGE:-ghcr.io/mostlygeek/llama-swap:cuda}
+    container_name: local-llama
+    restart: unless-stopped
+    ports:
+      - "${LLAMA_SWAP_PORT:-8080}:8080"
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+    volumes:
+      # Mount directory (not single file) so --watch-config detects atomic rewrites
+      - ./generated:/app/config:ro
+      # Local GGUF files and persistent Hugging Face download cache
+      - ./models:/models
+      - ./models/hf-cache:/root/.cache/huggingface
+    command:
+      - "--config"
+      - "/app/config/config.yaml"
+      - "--listen"
+      - "0.0.0.0:8080"
+      - "--watch-config"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
