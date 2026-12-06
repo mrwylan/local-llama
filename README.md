@@ -27,7 +27,7 @@ Exposes a single OpenAI-compatible endpoint (`http://localhost:8080/v1`) that au
 ```bash
 git clone https://github.com/mrwylan/local-llama.git
 cd local-llama
-chmod +x start.sh
+chmod +x start.sh aider.sh
 
 # Optional: configure port or OPENROUTER_API_KEY
 cp .env.example .env
@@ -83,7 +83,40 @@ Point any OpenAI-compatible coding agent to:
 | :--- | :--- |
 | **Cline / Roo Code** | API Provider: `OpenAI Compatible` → Base URL: `http://localhost:8080/v1` |
 | **Continue.dev** | `config.yaml` → `provider: openai`, `apiBase: http://localhost:8080/v1` |
-| **Aider** | `OPENAI_API_BASE=http://localhost:8080/v1 OPENAI_API_KEY=local aider --model openai/coder` |
+| **Aider (Docker)** | Run `./aider.sh` (or `./start.sh aider`) — see [Aider (Docker)](#aider-docker) below |
+
+### Aider (Docker)
+
+Run [Aider](https://aider.chat/) in Docker against your local `llama-swap` endpoint using the included helper script:
+
+```bash
+# Uses default model (openai/coder) and mounts the current directory into /app
+./aider.sh
+
+# Override the model or pass additional Aider flags/files
+./aider.sh --model openai/reasoning src/app.py
+```
+
+To launch Aider from **any** project directory on your machine, symlink `aider.sh` into your `PATH`:
+
+```bash
+ln -s "$(pwd)/aider.sh" ~/.local/bin/local-aider
+cd /path/to/your-project
+local-aider
+```
+
+Or run the standalone Docker command directly in any repository:
+
+```bash
+docker run -it --rm \
+  --user "$(id -u):$(id -g)" \
+  --add-host=host.docker.internal:host-gateway \
+  -v "$(pwd):/app" \
+  -e OPENAI_API_BASE=http://host.docker.internal:8080/v1 \
+  -e OPENAI_API_KEY=local \
+  paulgauthier/aider \
+  --model openai/coder
+```
 
 ## Day-to-Day Commands
 
@@ -93,3 +126,4 @@ Point any OpenAI-compatible coding agent to:
 | `./start.sh --sync` | Merge configs and hot-reload `llama-swap` |
 | `./start.sh --logs` | Tail live `llama-swap` and `llama-server` logs |
 | `./start.sh --down` | Stop and remove the container |
+| `./aider.sh [args...]` | Launch Aider in Docker mounted to the current directory (also via `./start.sh aider`) |

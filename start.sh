@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+CALLER_DIR="$(pwd)"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
@@ -50,8 +51,13 @@ case "${1:-up}" in
   --down|down)
     docker compose down
     ;;
+  --aider|aider)
+    shift
+    cd "$CALLER_DIR"
+    exec "$ROOT_DIR/aider.sh" "$@"
+    ;;
   *)
-    echo "Usage: ./start.sh [up | --sync | --logs | --down]"
+    echo "Usage: ./start.sh [up | --sync | --logs | --down | --aider]"
     exit 1
     ;;
 esac
